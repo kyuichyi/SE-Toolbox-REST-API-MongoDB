@@ -2,13 +2,8 @@
 
 import AddressCard from './AddressCard'
 
-const addresses = [
-  {
-    id: 1,
-    title: 'Home',
-    address: '505 Independence Dr.',
-  },
-]
+import { useEffect, useState } from 'react'
+import axios from 'axios'
 
 // render list of AddressCard components
 const AddressCardList = () => {
@@ -22,3 +17,19 @@ const AddressCardList = () => {
 }
 
 export default AddressCardList
+
+const [addresses, setAddresses] = useState([])
+useEffect(() => {
+  const fetchAddresses = async () => {
+    try {
+      // make a GET request to backend server via axios
+      const response = await
+        axios.get('http://localhost:8080/api/addresses')
+      // update the addresses state with the retrieved data
+      setAddresses(response.data)
+    } catch (error) {
+      console.error('Error fetching addresses:', error)
+    }
+  }
+  fetchAddresses()
+}, [addresses])

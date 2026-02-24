@@ -18,3 +18,19 @@ const InputButton = () => {
 }
 
 export default InputButton
+
+const onSubmit = async (data) => {
+  try {
+    await axios.post('http://localhost:8080/api/addresses', data)
+    setOpen(false)
+  } catch (error) {
+    console.error('Error creating address:', error)
+  }
+}
+
+<form onSubmit={form.handleSubmit(onSubmit)} className="w-2/3 space-y-6">
+  {/* // add code for form fields that take title and description of  address */}
+  
+
+  {/* ... // existing InputButton code */}
+</form>
